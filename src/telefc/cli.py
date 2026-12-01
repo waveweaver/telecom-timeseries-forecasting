@@ -33,6 +33,11 @@ def main(argv=None) -> None:
     pe.add_argument("--models", default="naive,mean,ridge,bolt,c2,c2cov")
     pe.add_argument("--max-per-rec", type=int, default=60)
     pe.add_argument("--finetune-steps", type=int, default=300)
+    pu = sub.add_parser("reproduce-upstream")
+    pu.add_argument("--upstream", default="data/upstream/TelecomTS")
+    pu.add_argument("--chunks", default="data/upstream/chunks")
+    pu.add_argument("--epochs", type=int, default=5)
+    pu.add_argument("--max-train-windows", type=int, default=60_000)
     sub.add_parser("report")
     args = p.parse_args(argv)
 
@@ -46,6 +51,14 @@ def main(argv=None) -> None:
         run(Path(args.data), args.resolution,
             build_models(args.models.split(","), args.finetune_steps), Path(args.out),
             args.max_per_rec)
+    elif args.cmd == "reproduce-upstream":
+        import json
+
+        from .upstream import run as reproduce
+
+        r = reproduce(Path(args.upstream), Path(args.chunks), Path(args.out), args.epochs,
+                      max_train_windows=args.max_train_windows)
+        print(json.dumps(r, indent=2))
     elif args.cmd == "report":
         from .report import write
 
