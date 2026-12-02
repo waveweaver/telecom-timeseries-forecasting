@@ -1,0 +1,20 @@
+{
+  "upstream_commit": "bd244f97c4c185badd0926925291e027d9340c53",
+  "chunks_in_files": 956,
+  "chunks_used_for_forecasting": 956,
+  "shipped_config_runs": false,
+  "shipped_config_error": "AssertionError: Sequence too short for given window_size",
+  "test_chunks_adjacent_to_a_train_chunk": 0.8429319371727748,
+  "max_abs_mean_shift_in_train_sd_units": 0.10772662609815598,
+  "train_windows": 20000,
+  "test_windows": 12224,
+  "train_seconds": 531.8566984999998,
+  "train_loss_per_epoch": [
+    0.2817956553578377,
+    0.18345837592482567,
+    0.16806475902795792
+  ],
+  "timesnet_test_mse": 0.1512981802225113,
+  "last_value_test_mse": 0.16572271287441254,
+  "zero_forecast_test_mse": 1.036242961883545
+}

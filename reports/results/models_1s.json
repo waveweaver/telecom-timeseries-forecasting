@@ -1,0 +1,47 @@
+{
+  "naive (last value)": {
+    "sec_per_window": 1.3512214052506132e-05,
+    "finetune_seconds": null,
+    "moving_mean_k": null
+  },
+  "moving mean": {
+    "sec_per_window": 1.941638071921083e-05,
+    "finetune_seconds": null,
+    "moving_mean_k": {
+      "RSRP": 2,
+      "DL_MCS": 2,
+      "PRB_Utilization_DL": 5,
+      "TX_Bytes": 2
+    }
+  },
+  "ridge AR (global)": {
+    "sec_per_window": 0.00024061552287593275,
+    "finetune_seconds": null,
+    "moving_mean_k": null
+  },
+  "AutoETS": {
+    "sec_per_window": 0.009171206576797366,
+    "finetune_seconds": null,
+    "moving_mean_k": null
+  },
+  "chronos-bolt-small (zero-shot)": {
+    "sec_per_window": 0.00639928288398671,
+    "finetune_seconds": null,
+    "moving_mean_k": null
+  },
+  "chronos-2 (zero-shot)": {
+    "sec_per_window": 0.03383848153594773,
+    "finetune_seconds": null,
+    "moving_mean_k": null
+  },
+  "chronos-2 (zero-shot, + covariates)": {
+    "sec_per_window": 0.34464415923202624,
+    "finetune_seconds": null,
+    "moving_mean_k": null
+  },
+  "chronos-2 (fine-tuned)": {
+    "sec_per_window": 0.06469835433006507,
+    "finetune_seconds": 1071.4245446999994,
+    "moving_mean_k": null
+  }
+}
