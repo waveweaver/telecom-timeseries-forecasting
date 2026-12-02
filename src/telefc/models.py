@@ -215,18 +215,24 @@ class Chronos2(Forecaster):
             self.finetune_seconds = time.perf_counter() - t0
 
     def _predict(self, windows):
-        out = []
-        for i in range(0, len(windows), self.batch):
-            chunk = windows[i:i + self.batch]
-            items = []
-            for w in chunk:
-                item = {"target": w.context.astype(np.float32)}
-                if self.covariates:
-                    item["past_covariates"] = {k: v.astype(np.float32)
-                                               for k, v in w.covariates.items()}
-                items.append(item)
-            q, _ = self.pipe.predict_quantiles(items, prediction_length=len(chunk[0].future),
-                                               quantile_levels=list(QUANTILES))
-            # each item: (n_variates=1, H, 9)
-            out.extend(x[0].numpy().T for x in q)
+        # Batch per target: each window's covariates exclude its own target KPI, and Chronos-2
+        # requires every series in a batch to carry the same covariate names.
+        out: list = [None] * len(windows)
+        for tgt in sorted({w.target for w in windows}):
+            idx = [i for i, w in enumerate(windows) if w.target == tgt]
+            for j in range(0, len(idx), self.batch):
+                part = idx[j:j + self.batch]
+                items = []
+                for i in part:
+                    w = windows[i]
+                    item = {"target": w.context.astype(np.float32)}
+                    if self.covariates:
+                        item["past_covariates"] = {k: v.astype(np.float32)
+                                                   for k, v in w.covariates.items()}
+                    items.append(item)
+                q, _ = self.pipe.predict_quantiles(
+                    items, prediction_length=len(windows[part[0]].future),
+                    quantile_levels=list(QUANTILES))
+                for i, x in zip(part, q, strict=True):  # each x: (1 variate, H, 9)
+                    out[i] = x[0].numpy().T
         return np.stack(out)
